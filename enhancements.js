@@ -879,14 +879,21 @@
       });
     });
 
-    /* 23. Choreographed Companion with Real AI-Generated Action Frames */
+    /* 23. Choreographed Companion using all 9 real extracted video frames */
     const FRAMES = {
-      hi: "assets/companion_hi.png?v=4.7",
-      walkA: "assets/companion.png?v=4.7",
-      walkB: "assets/companion_walk.png?v=4.7",
-      end: "assets/companion_end.png?v=4.7"
+      hi1: "assets/chibi/hi_1.png?v=5.0",
+      hi2: "assets/chibi/hi_2.png?v=5.0",
+      walk1: "assets/chibi/walk_1.png?v=5.0",
+      walk2: "assets/chibi/walk_2.png?v=5.0",
+      walk3: "assets/chibi/walk_3.png?v=5.0",
+      walk4: "assets/chibi/walk_4.png?v=5.0",
+      end1: "assets/chibi/end_1.png?v=5.0",
+      end2: "assets/chibi/end_2.png?v=5.0",
+      end3: "assets/chibi/end_3.png?v=5.0"
     };
-    // Preload all frames so pose transitions never flicker
+    const WALK_CYCLE = ["walk1", "walk2", "walk3", "walk4"];
+
+    // Preload all frames so transitions are instant and flicker-free
     Object.values(FRAMES).forEach((src) => {
       const pre = new Image();
       pre.src = src;
@@ -895,10 +902,10 @@
     const comp = document.createElement("div");
     comp.id = "lp-companion";
     comp.innerHTML = `
-      <div id="lp-bot-bubble" class="is-hidden" role="status" aria-live="polite">Hi! 👋</div>
+      <div id="lp-bot-bubble" class="is-hidden" role="status" aria-live="polite">Hi!</div>
       <div id="lp-bot-sprite" title="LP-Buddy: Click to jump!">
         <div id="lp-bot-shadow"></div>
-        <img id="lp-bot-img" src="${FRAMES.hi}" alt="LP-Buddy desktop companion" draggable="false" />
+        <img id="lp-bot-img" src="${FRAMES.hi2}" alt="LP-Buddy desktop companion" draggable="false" />
       </div>
     `;
     document.body.appendChild(comp);
@@ -917,99 +924,125 @@
       botSprite.classList.remove("is-happy");
       void botSprite.offsetWidth;
       botSprite.classList.add("is-happy");
-      setTimeout(() => botSprite.classList.remove("is-happy"), 600);
+      setTimeout(() => botSprite.classList.remove("is-happy"), 560);
+    };
+
+    let walkActive = false;
+    let footerWalkPlayed = false;
+    let walkRaf = null;
+    let frameTimer = null;
+    let seqTimers = [];
+
+    const clearSeqTimers = () => {
+      seqTimers.forEach((t) => clearTimeout(t));
+      seqTimers = [];
+    };
+    const later = (fn, ms) => {
+      const id = setTimeout(fn, ms);
+      seqTimers.push(id);
+      return id;
     };
 
     botSprite.addEventListener("click", () => {
       jumpHappy();
       playTone("jump");
+      if (!walkActive && footerWalkPlayed) {
+        setFrame("end3");
+        setTimeout(() => {
+          if (!walkActive && footerWalkPlayed) setFrame("end2");
+        }, 700);
+      }
     });
 
-    // Scene 1: Pop out waving "Hi!" on website open, then smoothly vanish
-    let walkActive = false;
-    let footerWalkPlayed = false;
-    let walkRaf = null;
-    let frameTimer = null;
-
+    // Scene 1: Enter website -> pop out waving "Hi!" (built-in bubble), then smoothly vanish
     const runIntroPopOut = () => {
       if (walkActive) return;
       clearInterval(frameTimer);
-      setFrame("hi");
+      clearSeqTimers();
+      botBubble.classList.add("is-hidden");
       comp.classList.remove("is-right-edge", "is-vanishing");
       comp.style.transition = "opacity 420ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1)";
-      comp.style.left = "36px";
+      comp.style.left = "20px";
       setFacing(1);
-      botBubble.textContent = "Hi! 👋";
       botSprite.classList.remove("is-walking");
+      setFrame("hi1");
 
       requestAnimationFrame(() => {
         comp.classList.add("is-visible");
-        botBubble.classList.remove("is-hidden");
         jumpHappy();
       });
 
-      // Stay visible briefly, then vanish cleanly
-      setTimeout(() => {
+      // Switch to crisp front wave with built-in "Hi!" speech bubble
+      later(() => {
         if (walkActive) return;
-        botBubble.classList.add("is-hidden");
+        setFrame("hi2");
+      }, 340);
+
+      // Hold "Hi!" so the visitor sees it clearly, then disappear cleanly
+      later(() => {
+        if (walkActive) return;
         comp.classList.remove("is-visible");
         comp.classList.add("is-vanishing");
-      }, 3000);
+      }, 3200);
     };
 
-    setTimeout(runIntroPopOut, REDUCED ? 500 : 3400);
+    later(runIntroPopOut, REDUCED ? 400 : 3400);
 
-    // Scene 2: End-of-page scroll walk (left-bottom -> right-bottom) + Scene 3: "The End" peace-sign finale
+    // Scene 2: End-of-page scroll walk (left-down corner -> right-down corner) + Scene 3: "The End!" finale
     const startFooterWalk = () => {
       if (walkActive) return;
       walkActive = true;
       cancelAnimationFrame(walkRaf);
       clearInterval(frameTimer);
+      clearSeqTimers();
 
-      const startX = -96;
-      const endX = Math.max(120, window.innerWidth - 110);
+      const startX = -150;
+      const endX = Math.max(12, window.innerWidth - 178);
       let x = startX;
       let lastT = performance.now();
-      let phaseSwitched = false;
-      let strideToggle = false;
+      let walkIdx = 0;
 
+      botBubble.classList.add("is-hidden");
       comp.classList.remove("is-vanishing", "is-right-edge");
-      comp.style.transition = "opacity 320ms ease, transform 380ms ease";
+      comp.style.transition = "opacity 300ms ease, transform 360ms ease";
       comp.style.left = `${x}px`;
       setFacing(1);
-      setFrame("walkA");
-      botBubble.textContent = "Hi! Thanks for visiting 👋";
-      botBubble.classList.remove("is-hidden");
+      setFrame(WALK_CYCLE[0]);
       comp.classList.add("is-visible");
       botSprite.classList.add("is-walking");
 
+      // Smooth real 4-frame stride cycle from the uploaded video
       frameTimer = setInterval(() => {
-        strideToggle = !strideToggle;
-        setFrame(strideToggle ? "walkB" : "walkA");
-      }, 220);
+        walkIdx = (walkIdx + 1) % WALK_CYCLE.length;
+        setFrame(WALK_CYCLE[walkIdx]);
+      }, 145);
 
       const step = (now) => {
         const dt = Math.min(0.05, (now - lastT) / 1000);
         lastT = now;
-        const speed = Math.max(130, (endX - startX) / 5.2);
+        const speed = Math.max(150, (endX - startX) / 4.8);
         x += speed * dt;
 
-        comp.classList.toggle("is-right-edge", x > window.innerWidth - 250);
-
-        if (!phaseSwitched && x > startX + (endX - startX) * 0.55) {
-          phaseSwitched = true;
-          botBubble.textContent = "The End ★ Let’s connect!";
-          jumpHappy();
-        }
+        comp.classList.toggle("is-right-edge", x > window.innerWidth - 260);
 
         if (x >= endX) {
           clearInterval(frameTimer);
           comp.style.left = `${endX}px`;
           botSprite.classList.remove("is-walking");
-          setFrame("end");
-          botBubble.textContent = "The End ★";
+          setFrame("end1");
           jumpHappy();
           walkActive = false;
+
+          // Pose sequence: peace sign -> "The End!" bubble -> playful wink -> settle on "The End!"
+          later(() => {
+            if (!walkActive && footerWalkPlayed) setFrame("end2");
+          }, 420);
+          later(() => {
+            if (!walkActive && footerWalkPlayed) setFrame("end3");
+          }, 3000);
+          later(() => {
+            if (!walkActive && footerWalkPlayed) setFrame("end2");
+          }, 3750);
           return;
         }
 
@@ -1031,13 +1064,14 @@
             footerWalkPlayed = false;
             if (!walkActive) {
               clearInterval(frameTimer);
+              clearSeqTimers();
               comp.classList.remove("is-visible");
               comp.classList.add("is-vanishing");
               botBubble.classList.add("is-hidden");
             }
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.2 });
       footerIO.observe(footerEl);
     }
   });
