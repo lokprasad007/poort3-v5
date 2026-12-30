@@ -908,23 +908,32 @@ header {
   border: none;
 }
 
-/* Pure Box-Free Rotating Indian-Language Greeting in Hero */
+/* Rotating Indian-Language Greeting inside the original yellow .hero-tag box */
 #lp-hi-badge {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   margin-left: 0;
-  margin-bottom: 14px;
-  padding: 0;
-  background: none;
+  margin-bottom: 24px;
+  padding: 4px 10px;
+  background-color: #FFDE00;
   color: #121212;
-  border: none;
-  box-shadow: none;
-  font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
-  font-size: 15px;
+  border: 2px solid #121212;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
   font-weight: 800;
-  vertical-align: middle;
-  transition: opacity 320ms ease, transform 320ms ease;
+  letter-spacing: 0.06em;
+}
+
+#lp-hi-badge .lp-hi-word,
+#lp-hi-badge .lp-hi-lang {
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+#lp-hi-badge .lp-hi-word {
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 #lp-hi-badge .lp-hi-lang {
@@ -932,14 +941,14 @@ header {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 0;
-  background: none;
-  color: #555555;
+  color: #121212;
+  opacity: 0.78;
 }
 
-#lp-hi-badge.is-fading {
+#lp-hi-badge.is-fading .lp-hi-word,
+#lp-hi-badge.is-fading .lp-hi-lang {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-3px);
 }
 
 /* 19. Added CSE Portfolio Sections (Skills, Certifications, Profiles) */
