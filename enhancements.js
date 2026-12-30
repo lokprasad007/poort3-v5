@@ -1060,7 +1060,7 @@
           if (en.isIntersecting && !footerWalkPlayed) {
             footerWalkPlayed = true;
             startFooterWalk();
-          } else if (!en.isIntersecting && window.scrollY < document.documentElement.scrollHeight * 0.45) {
+          } else if (!en.isIntersecting && footerWalkPlayed && window.scrollY < document.documentElement.scrollHeight * 0.45) {
             footerWalkPlayed = false;
             if (!walkActive) {
               clearInterval(frameTimer);
