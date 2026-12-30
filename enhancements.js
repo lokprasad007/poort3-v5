@@ -137,7 +137,7 @@
         }
       });
     }, { threshold: 0.4 });
-    document.querySelectorAll(".hero-tag, .section-tag").forEach((el) => tagObserver.observe(el));
+    document.querySelectorAll(".hero-tag:not(#lp-hi-badge), .section-tag").forEach((el) => tagObserver.observe(el));
 
     /* 6. Interactive Project Case Study Modal for Deploy Cards */
     const PROJECT_INFO = [
