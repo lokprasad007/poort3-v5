@@ -820,19 +820,14 @@
       document.addEventListener("keydown", dismissSplash, { once: true });
     }
 
-    // Subtle Box-Free Rotating Indian-Language Greeting beside // VERSION 2.0.24
-    const heroTag = document.querySelector(".hero-tag");
-    if (heroTag) {
-      const hiBadge = document.createElement("span");
-      hiBadge.id = "lp-hi-badge";
-      hiBadge.innerHTML = `<span class="lp-hi-word">ನಮಸ್ಕಾರ</span><span class="lp-hi-lang">KANNADA</span>`;
-      heroTag.insertAdjacentElement("afterend", hiBadge);
-
+    // Subtle Box-Free Rotating Indian-Language Greeting in place of hero version tag
+    const hiBadge = document.getElementById("lp-hi-badge");
+    if (hiBadge) {
       const hiWord = hiBadge.querySelector(".lp-hi-word");
       const hiLang = hiBadge.querySelector(".lp-hi-lang");
       let hiIdx = 0;
 
-      if (!REDUCED) {
+      if (!REDUCED && hiWord && hiLang) {
         setInterval(() => {
           hiBadge.classList.add("is-fading");
           setTimeout(() => {
