@@ -827,7 +827,7 @@
       const hiLang = hiBadge.querySelector(".lp-hi-lang");
       let hiIdx = 0;
 
-      if (!REDUCED && hiWord && hiLang) {
+      if (hiWord && hiLang) {
         setInterval(() => {
           hiBadge.classList.add("is-fading");
           setTimeout(() => {
@@ -835,8 +835,8 @@
             hiWord.textContent = INDIAN_GREETINGS[hiIdx].word;
             hiLang.textContent = INDIAN_GREETINGS[hiIdx].lang;
             hiBadge.classList.remove("is-fading");
-          }, 320);
-        }, 2200);
+          }, 260);
+        }, 1800);
       }
     }
 

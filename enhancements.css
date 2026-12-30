@@ -936,13 +936,21 @@ header {
   font-weight: 800;
 }
 
+#lp-hi-badge .lp-hi-sep {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #121212;
+  opacity: 0.5;
+}
+
 #lp-hi-badge .lp-hi-lang {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #121212;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 #lp-hi-badge.is-fading .lp-hi-word,
