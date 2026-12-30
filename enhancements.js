@@ -820,20 +820,19 @@
       document.addEventListener("keydown", dismissSplash, { once: true });
     }
 
-    // Subtle Box-Free Rotating Indian-Language Greeting in place of hero version tag
+    // Rotating Indian-Language Greeting inside yellow hero bar: // Hi | <Indian greeting>
     const hiBadge = document.getElementById("lp-hi-badge");
     if (hiBadge) {
       const hiWord = hiBadge.querySelector(".lp-hi-word");
-      const hiLang = hiBadge.querySelector(".lp-hi-lang");
+      const indianOnly = INDIAN_GREETINGS.filter((g) => g.lang !== "ENGLISH");
       let hiIdx = 0;
 
-      if (hiWord && hiLang) {
+      if (hiWord && indianOnly.length) {
         setInterval(() => {
           hiBadge.classList.add("is-fading");
           setTimeout(() => {
-            hiIdx = (hiIdx + 1) % INDIAN_GREETINGS.length;
-            hiWord.textContent = INDIAN_GREETINGS[hiIdx].word;
-            hiLang.textContent = INDIAN_GREETINGS[hiIdx].lang;
+            hiIdx = (hiIdx + 1) % indianOnly.length;
+            hiWord.textContent = indianOnly[hiIdx].word;
             hiBadge.classList.remove("is-fading");
           }, 260);
         }, 1800);

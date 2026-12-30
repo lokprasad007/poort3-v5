@@ -930,6 +930,14 @@ header {
   transition: opacity 260ms ease, transform 260ms ease;
 }
 
+#lp-hi-badge .lp-hi-prefix {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: #121212;
+  letter-spacing: 0.06em;
+}
+
 #lp-hi-badge .lp-hi-word {
   font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
   font-size: 13px;
